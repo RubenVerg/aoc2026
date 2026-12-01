@@ -1,0 +1,7 @@
+i ⇇ ⍎¨' '<⇾⊆⎕file→Read"input/1.txt"
+
+Part1 ⇇ ⦅×/3↑⊢⊇⍨⍸∘≠⍒∪⊸⋵⦆ ⋄
+Part2 ⇇ ⦅×/3↑⊢⊇⍨⍸∘≠⍋∪⊸⋵⦆
+
+⎕←Part1 i ⋄
+⎕←Part2 i ⋄
