@@ -7,17 +7,15 @@ Parts←{q1‿q2‿q3‿x𝕊i:
 	qe←∊⟜('0'+↕10)⊸P¨i
 	can←⍷∾qe
 
-	q←⊐⌾∾ qe
-
-	# adjacency matrix
-	adj←⍉⊸∨{1¨⌾(𝕩⊸⊑)0⥊˜⌽⊸⌈1+⌈´𝕩}∾(⊑≍¨1⊸↓)¨q
+	# adjacency lists
+	adj←⊔˜˝⍉⌽˘⊸∾>∾(⊑≍¨1⊸↓)¨⊐⌾∾qe
 
 	# distance to corners matrix
-	dist←corners(⊢+=⟜↕⟜≠)˘⟨≠corners←/2=+˝adj, ≠adj⟩⥊¯1
-	front←corners⊏adj
+	dist←corners(⊢+=⟜↕⟜≠)˘⟨≠corners←/2=≠¨adj, n←≠can⟩⥊¯1
+	front←>n⊸↑∘(/⁼)¨corners⊏adj
 	{
 		dist+↩𝕩×front∧¯1=dist
-		front↩front∨˝∘∧⎉1‿∞ adj
+		front↩(n↑·×(∾⊏⟜adj)⌾/)˘front
 		𝕩+1
 	}•_while_{𝕊: ⊑¯1∊⥊dist} 2
 
